@@ -13,7 +13,7 @@ var CONFIG = { whatsapp: "201145169309" };
     var area = document.getElementById("area").value.trim();
     if (!name || !area) { err.hidden = false; err.textContent = "اكتب اسمك ومنطقتك الأول."; return; }
     err.hidden = true;
-    var text = "السلام عليكم، أنا " + name + " من " + area + " وعايز أسجّل اهتمامي بتجربة كشّاف.\nالخدمة: " +
+    var text = "السلام عليكم، أنا " + name + " من " + area + " وعايز أحجز معاينة من كشّاف.\nالخدمة: " +
       document.getElementById("svc").value + "\n" + document.getElementById("msg").value.trim();
     window.location.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
   });
