@@ -34,3 +34,14 @@ var CONFIG = { whatsapp: "201145169309" };
     window.location.href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(text);
   });
 })();
+/* عدّاد زيارات بسيط من غير كوكيز ولا أي خدمة خارجية: بيبعت الصفحة والمصدر لنظامنا بس */
+(function () {
+  try {
+    var q = new URLSearchParams(location.search).get("utm_source");
+    var ref = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+    var src = (q || ref || "direct").replace(/[^a-z0-9._-]/gi, "").slice(0, 20) || "direct";
+    if (ref && ref.indexOf("kashafwater.com") === 0) src = "direct";
+    var pg = (location.pathname.replace(/^\//, "") || "index.html").replace(/[^a-z0-9._-]/gi, "").slice(0, 60);
+    if (navigator.sendBeacon) navigator.sendBeacon("https://kashaf-wa-bot.kashafwater.workers.dev/hit", src + "|" + pg);
+  } catch (e) {}
+})();
